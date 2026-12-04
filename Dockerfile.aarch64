@@ -11,9 +11,7 @@ LABEL maintainer="thelamer"
 
 # title
 ENV TITLE=Calligra \
-    NO_GAMEPAD=true \
     SELKIES_DESKTOP=true \
-    NO_FULL=true \
     PIXELFLUX_WAYLAND=true
 
 RUN \
@@ -32,10 +30,6 @@ RUN \
     calligrastage \
     kexi \
     stterm && \
-  echo "**** openbox tweaks ****" && \
-  sed -i \
-    's/NLMC/NLIMC/g' \
-    /etc/xdg/openbox/rc.xml && \
   sed -i \
     '/Icon=/c Icon=xterm-color_48x48' \
     /usr/share/applications/st.desktop && \
